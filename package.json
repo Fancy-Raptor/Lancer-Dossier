@@ -1,0 +1,12 @@
+{
+  "name": "lancer-dossier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lancer Pilot Dossier, an Owlbear Rodeo extension",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "build": "esbuild src/obr-bridge.js --bundle --minify --format=iife --outfile=obr.js && esbuild src/background.js --bundle --minify --format=iife --outfile=background.js && esbuild src/roll.js --bundle --minify --format=iife --outfile=roll.js"
+  },
+  "dependencies": { "@owlbear-rodeo/sdk": "^3.1.0" },
+  "devDependencies": { "esbuild": "^0.25.0" }
+}
