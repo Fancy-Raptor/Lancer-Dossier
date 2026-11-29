@@ -1,0 +1,23 @@
+{
+  "name": "Lancer Pilot Dossier",
+  "version": "1.3.0",
+  "manifest_version": 1,
+  "author": "Fancy-Raptor",
+  "description": "Lancer pilot and mech sheet with every Massif book built in, COMP/CON import, and 3D dice rolls shared with the table.",
+  "homepage_url": "https://github.com/Fancy-Raptor/Lancer-Dossier",
+  "icon": "https://fancy-raptor.github.io/Lancer-Dossier/store-icon.svg",
+  "background_url": "https://fancy-raptor.github.io/Lancer-Dossier/background.html",
+  "action": {
+    "title": "Lancer Pilot Dossier",
+    "icon": "https://fancy-raptor.github.io/Lancer-Dossier/icon.svg",
+    "popover": "https://fancy-raptor.github.io/Lancer-Dossier/index.html",
+    "width": 440,
+    "height": 1000
+  },
+  "permissions": [
+    {
+      "name": "clipboard-write",
+      "reason": "Copy your character data to back it up or move it to another device."
+    }
+  ]
+}
