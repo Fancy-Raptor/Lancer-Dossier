@@ -12,7 +12,7 @@ A pilot and mech sheet for [Owlbear Rodeo](https://www.owlbear.rodeo). Every rol
 Install link:
 
 ```
-https://fancy-raptor.github.io/lancer-dossier/manifest.json
+https://fancy-raptor.github.io/Lancer-Dossier/manifest.json
 ```
 
 ## How the table rolls work
