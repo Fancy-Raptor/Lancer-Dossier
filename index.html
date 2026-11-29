@@ -5,6 +5,11 @@
 <title>Lancer Pilot Dossier</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Barlow+Semi+Condensed:wght@400;500;600&family=Barlow:wght@400;500;600&display=swap">
 <style>
+/* VOICE: a Union service file — clipped, utilitarian, comic-ink confident.
+   IDEA: the pilot's licence card on the left, the mech's bay sheet on the right, like a hangar clipboard.
+   PICTURE: the mural across the header, pilot headshot on the ID card, the Raleigh standing in its bay panel.
+   COLOUR and TYPE: sky teal and rust red from the art on pale sky paper; Chakra Petch headings, Barlow body.
+   LAYOUT: art band, jump row, two columns (pilot | mech) that stack on phones; last roll pinned to the bottom. */
 :root{color-scheme:light dark;
  --paper:light-dark(#e6eff1,#0d1316);--sheet:light-dark(#fbfdfd,#151d21);--ink:light-dark(#15191c,#e5ecee);--muted:light-dark(#5d6a70,#93a3aa);
  --rule:light-dark(#c4d2d7,#2b383e);--rust:light-dark(#a8392a,#e0634f);--rust-soft:light-dark(#f6dfd9,#3a1f1a);--teal:light-dark(#22707f,#62b9c9);
@@ -145,6 +150,9 @@ details summary{cursor:pointer;font:600 14px var(--fc);text-transform:uppercase;
 .mural-ctl{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:6px}.mural-btn{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:rgba(12,17,20,.55);color:#f1f5f6;border:1px solid rgba(241,245,246,.35);font:600 18px/1 var(--fc);cursor:pointer;opacity:.75;transition:opacity .15s,background .15s;padding:0}.mural-btn:hover,.mural-btn:focus-within,.mural-btn:focus-visible{opacity:1;background:rgba(12,17,20,.85)}
 
 .band::before{z-index:1}.band-txt{z-index:2}
+
+.jump a[hidden]{display:none}.jump.solo a.j-first{margin-left:auto}.jump.solo a.j-last{margin-right:auto}
+@media(max-width:600px){.jump.solo{gap:4px}.jump.solo a{font-size:13px;padding:6px 8px}}
 
 /* compendium + rules text */
 .rules{font-size:14.5px;line-height:1.5}
@@ -1028,7 +1036,11 @@ function arrange(){const h=S.hideCol||[];["pilot","mech"].forEach(c=>{const col=
 wide.addEventListener("change",()=>{arrange();grow()});
 /* pilot / mech halves */
 function applyCols(){const h=S.hideCol||[];["pilot","mech"].forEach(c=>{$("col-"+c).hidden=h.includes(c);document.querySelector(`[data-col="${c}"]`).setAttribute("aria-pressed",String(!h.includes(c)))});
- $("grid").classList.toggle("solo",h.length===1);$("none-note").hidden=h.length<2;arrange();$("tip").hidden=true}
+ $("grid").classList.toggle("solo",h.length===1);$("none-note").hidden=h.length<2;arrange();$("tip").hidden=true;jumpBar()}
+/* section tabs follow the visible half */
+function jumpBar(){const h=S.hideCol||[],nav=document.querySelector("nav.jump");let vis=[];
+ nav.querySelectorAll("a[href^='#']").forEach(a=>{const t=$(a.getAttribute("href").slice(1)),col=t&&t.closest("[id^='col-']"),c=col?col.id.slice(4):null;const show=!c||!h.includes(c);a.hidden=!show;a.classList.remove("j-first","j-last");if(show)vis.push(a)});
+ nav.hidden=!vis.length;nav.classList.toggle("solo",h.length===1);if(h.length===1&&vis.length){vis[0].classList.add("j-first");vis[vis.length-1].classList.add("j-last")}nav.scrollLeft=0}
 $("colbar").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;const c=b.dataset.col;S.hideCol=S.hideCol||[];const i=S.hideCol.indexOf(c);i<0?S.hideCol.push(c):S.hideCol.splice(i,1);save();applyCols();grow()};
 /* collapsible sections */
 function initSections(){document.querySelectorAll("section").forEach((sec,i)=>{const h=sec.querySelector(":scope>h2");if(!h)return;sec.dataset.sec=sec.id||("sec"+i);h.tabIndex=0;h.setAttribute("role","button");
