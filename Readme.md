@@ -1,0 +1,33 @@
+# Lancer Pilot Dossier
+
+A pilot and mech sheet for [Owlbear Rodeo](https://www.owlbear.rodeo). Every roll a player makes should hopefully pop up for the rest of the table in the main Owlbear window with 3D dice.
+
+- Every Massif book is built in (Core, KTB, Long Rim, Winter Scar, Solstice Rain, Wallflower, Dustgrave, Shadow of the Wolf and Siren's Song) with rules text for every item
+- Rolls for triggers, mech skills, attacks, damage, structure and stress checks, and overcharge
+- Option to import a pilot straight from a COMP/CON export (not V2)
+- Can load homebrew COMP/CON content packs (`.lcp`)
+
+## Install (Owlbear Rodeo)
+
+Install link:
+
+```
+https://fancy-raptor.github.io/lancer-dossier/manifest.json
+```
+
+## How the table rolls work
+
+When a player rolls on their sheet, everyone else in the room sees a small pop-up in the bottom-right of the Owlbear window. It shows the roller's callsign and Owlbear name, the dice tumbling, and the total and verdict. It closes itself after a few seconds or when it's clicked. 
+
+Rolls go through Owlbear's built-in broadcast so there's no server or account creation needed.
+Each player's sheet is saved in their own browser. Use **Export / import** to back up a pilot and **Open a COMP/CON pilot file** imports a COMP/CON export.
+
+## Content packs
+
+All of Massif's books are already included, built from the data packages Massif publishes under GPL-3.0. For homebrew or third-party content, each player can load their own `.lcp` files: open any **Browse** list and choose **+ Add content pack (.lcp)**. These packs stay in that player's browser.
+
+## Credits & licence
+
+- LANCER is owned by Massif Press. This is an unofficial fan thing, not affiliated with Massif Press, and made under the [Lancer Third Party License](https://massifpress.com/legal). There's no Massif art and the rules come from Massif's published data packages.
+- Rules: [massif-press/lancer-data](https://github.com/massif-press/lancer-data) and Massif's lcp releases (`ktb-data`, `long-rim-data`, `ows-data`, `osr-data`, `wallflower-data`, `dustgrave-data`, `sotw-data`, `ssmr-data`), all GPL-3.0. 
+- [Owlbear Rodeo SDK](https://github.com/owlbear-rodeo/sdk), MIT. 7zip used to read `.lcp` files.
