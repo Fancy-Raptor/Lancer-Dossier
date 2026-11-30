@@ -823,7 +823,7 @@ function renderCx(){renderPacks();const K=KINDS[cx.kind],q=norm($("cx-q").value)
  const fm=cx.kind==="weapon"&&S.m.mounts[cx.ctx];$("cx-list").innerHTML=(fm&&mountFull(fm)?`<div class="hint">This ${esc(fm.t)} mount is full. Remove a weapon or change the mount type first.</div>`:"")+(out||`<div class="note">Nothing matches.${K.ok&&av?" Try unticking the license filter.":""}${K.fit&&fit?" Try unticking the mount filter.":""}</div>`)}
 $("cx-list").onclick=e=>{const o=e.target.closest("[data-cxo]");if(o){cx.open=cx.open===o.dataset.cxo?null:o.dataset.cxo;renderCx();return}
  const a=e.target.closest("[data-cxa]");if(a){const K=KINDS[cx.kind],x=K.items().find(i=>i.id===a.dataset.cxa);if(K.add(x)===false)return;S.ex=false;save();renderAll();toast("✓",`${x.n} added`);
-  if(["frame","parmor","bg"].includes(cx.kind))closeCx();else renderCx()}};
+  if(["frame","parmor","bg","lic"].includes(cx.kind))closeCx();else renderCx()}};
 $("cx-q").oninput=renderCx;$("cx-av").onchange=renderCx;$("cx-fit").onchange=renderCx;$("cx-close").onclick=closeCx;
 $("cx").onclick=e=>{if(e.target===$("cx"))closeCx()};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("cx").hidden)closeCx()});
