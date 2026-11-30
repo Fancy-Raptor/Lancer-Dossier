@@ -1,7 +1,7 @@
 // Map + table features that run inside the sheet window:
 //  - link the sheet to a token and draw HP / heat bars under it
 //  - publish a small status summary so the GM can see every mech at a glance
-import OBR, { buildShape } from "@owlbear-rodeo/sdk";
+import OBR, { buildShape, buildText } from "@owlbear-rodeo/sdk";
 import { ID } from "./config.js";
 
 const SHEET_KEY = `${ID}/sheet`; // summary on player metadata and on the linked token
@@ -41,34 +41,55 @@ async function drawBars(s) {
   // keep the summary on the token too, so the GM still sees it when the player is offline
   await OBR.scene.items.updateItems([s.token], (items) => { items[0].metadata[SHEET_KEY] = s; });
   const b = await OBR.scene.items.getItemBounds([s.token]);
-  const w = b.width, h = Math.max(6, w * 0.07), gap = h * 0.35;
-  const x = b.min.x, y0 = b.max.y + gap;
+  const w = b.width, h = Math.max(10, w * 0.13), gap = h * 0.25;
+  const x = b.min.x, y0 = b.max.y + gap, y1 = y0 + h + gap;
   const frac = (v) => Math.max(0, Math.min(1, v[1] ? v[0] / v[1] : 0));
-  const parts = [
-    { k: "hp-bg", x, y: y0, w, h, c: "#0c1114", o: 0.85 },
-    { k: "hp", x, y: y0, w: w * frac(s.hp), h, c: "#2fb4c8", o: 1 },
-    { k: "heat-bg", x, y: y0 + h + gap, w, h, c: "#0c1114", o: 0.85 },
-    { k: "heat", x, y: y0 + h + gap, w: w * frac(s.heat), h, c: s.heat[0] >= s.heat[1] ? "#ff4d2e" : "#e8913a", o: 1 },
+  const hot = s.heat[0] >= s.heat[1];
+  const rects = [
+    { k: "hp-bg", x, y: y0, w, h, c: "#0c1114", o: 0.85, z: 0 },
+    { k: "hp", x, y: y0, w: w * frac(s.hp), h, c: "#2fb4c8", o: 1, z: 1 },
+    { k: "heat-bg", x, y: y1, w, h, c: "#0c1114", o: 0.85, z: 0 },
+    { k: "heat", x, y: y1, w: w * frac(s.heat), h, c: hot ? "#ff4d2e" : "#e8913a", o: 1, z: 1 },
+  ];
+  const labels = [
+    { k: "hp-t", x, y: y0, w, h, t: `HP ${s.hp[0]}/${s.hp[1]}${s.os ? ` +${s.os}` : ""}` },
+    { k: "heat-t", x, y: y1, w, h, t: `HEAT ${s.heat[0]}/${s.heat[1]}` },
   ];
   const mine = await OBR.scene.items.getItems((i) => i.metadata[BAR_KEY] && i.metadata[BAR_KEY].tok === s.token);
   const byKind = Object.fromEntries(mine.map((i) => [i.metadata[BAR_KEY].k, i]));
-  const add = parts.filter((p) => !byKind[p.k]).map((p) =>
-    buildShape().shapeType("RECTANGLE").width(Math.max(0.01, p.w)).height(p.h)
-      .position({ x: p.x, y: p.y }).fillColor(p.c).fillOpacity(p.o).strokeWidth(0).strokeOpacity(0)
-      .attachedTo(s.token).layer("ATTACHMENT").locked(true).disableHit(true).visible(tok.visible)
-      .name(`Lancer ${p.k}`).metadata({ [BAR_KEY]: { tok: s.token, k: p.k } }).build());
+  const base = Date.now();
+  const tag = (k) => ({ [BAR_KEY]: { tok: s.token, k } });
+  const add = [
+    ...rects.filter((p) => !byKind[p.k]).map((p) =>
+      buildShape().shapeType("RECTANGLE").width(Math.max(0.01, p.w)).height(p.h)
+        .position({ x: p.x, y: p.y }).fillColor(p.c).fillOpacity(p.o).strokeWidth(0).strokeOpacity(0)
+        .attachedTo(s.token).layer("ATTACHMENT").locked(true).disableHit(true).visible(tok.visible)
+        .zIndex(base + p.z).name(`Lancer ${p.k}`).metadata(tag(p.k)).build()),
+    ...labels.filter((p) => !byKind[p.k]).map((p) =>
+      buildText().textType("PLAIN").plainText(p.t).width(p.w).height(p.h).position({ x: p.x, y: p.y })
+        .fontSize(Math.round(p.h * 0.78)).fontWeight(700).fontFamily("Roboto").textAlign("CENTER").textAlignVertical("MIDDLE")
+        .fillColor("#ffffff").fillOpacity(1).strokeColor("#0c1114").strokeOpacity(1).strokeWidth(Math.max(1, p.h * 0.12)).padding(0).lineHeight(1)
+        .attachedTo(s.token).layer("ATTACHMENT").locked(true).disableHit(true).visible(tok.visible)
+        .zIndex(base + 2).name(`Lancer ${p.k}`).metadata(tag(p.k)).build()),
+  ];
   if (add.length) await OBR.scene.items.addItems(add);
-  const upd = parts.filter((p) => byKind[p.k]);
+  const upd = [...rects, ...labels].filter((p) => byKind[p.k]);
   if (upd.length) {
-    const ids = upd.map((p) => byKind[p.k].id);
-    await OBR.scene.items.updateItems(ids, (items) => {
+    await OBR.scene.items.updateItems(upd.map((p) => byKind[p.k].id), (items) => {
       items.forEach((it) => {
         const p = upd.find((q) => q.k === it.metadata[BAR_KEY].k);
         it.position = { x: p.x, y: p.y };
-        it.width = Math.max(0.01, p.w);
-        it.height = p.h;
-        it.style.fillColor = p.c;
         it.visible = tok.visible;
+        if (it.type === "TEXT") {
+          it.text.plainText = p.t;
+          it.text.width = p.w;
+          it.text.height = p.h;
+          it.text.style.fontSize = Math.round(p.h * 0.78);
+        } else {
+          it.width = Math.max(0.01, p.w);
+          it.height = p.h;
+          it.style.fillColor = p.c;
+        }
       });
     });
   }
@@ -197,6 +218,8 @@ function card({ s, who, online }) {
     <div class="gm-row"><span class="gm-k">Struct</span>${pips(s.str[0], s.str[1], "on")}<span class="gm-k">Stress</span>${pips(s.stress[0], s.stress[1], "on")}</div>
     <div class="gm-stats">Armor <b>${s.armor}</b> · Evasion <b>${s.eva}</b> · E-def <b>${s.edef}</b> · Speed <b>${s.speed}</b> · Save <b>${s.save}</b> · Sensors <b>${s.sensors}</b> · Tech <b>${s.tech >= 0 ? "+" : ""}${s.tech}</b></div>
     <div class="gm-stats">Repairs <b>${s.rep[0]}/${s.rep[1]}</b> · Core power <b>${s.cp ? "ready" : "used"}</b> · Overcharge <b>${["+1", "+1d3", "+1d6", "+1d6+4"][Math.min(3, s.oc)]}</b> next · Pilot HP <b>${s.php[0]}/${s.php[1]}</b></div>
+    ${s.trig && s.trig.length ? `<div class="gm-stats"><span class="gm-k">Triggers</span> ${esc(s.trig.join(", "))}</div>` : ""}
+    ${s.bond ? `<div class="gm-stats"><span class="gm-k">Bond</span> <b>${esc(s.bond)}</b>${s.bondPw && s.bondPw.length ? ` · ${esc(s.bondPw.join(", "))}` : ""}</div>` : ""}
     ${s.status && s.status.length ? `<div class="gm-chips">${s.status.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
     <details><summary>Loadout</summary><p><b>Weapons:</b> ${esc((s.weapons || []).join(", ") || "none")}</p><p><b>Systems:</b> ${esc((s.systems || []).join(", ") || "none")}</p></details>
   </article>`;

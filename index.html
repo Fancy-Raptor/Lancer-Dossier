@@ -1115,6 +1115,8 @@ window.LancerSheet={
   armor:d.armor,eva:d.eva,edef:d.edef,speed:d.speed,sensors:d.sensors,save:d.save,tech:d.tech,
   status:(m.status||[]).slice(0,20),php:[Math.max(0,php0-(+S.pDmg||0)),php0],
   weapons:m.mounts.flatMap(x=>x.w.map(w=>(w.ds?"✕ ":"")+w.n)).slice(0,16),systems:m.systems.map(s=>(s.ds?"✕ ":"")+s.n).slice(0,24),
+  trig:(S.trig||[]).map(t=>t.n).filter(Boolean).slice(0,20),
+  bond:(S.bond&&S.bond.id&&BD[S.bond.id]?BD[S.bond.id].n:(S.bond&&S.bond.arch)||""),bondPw:((S.bond&&S.bond.pw)||[]).map(p=>p.n).filter(Boolean).slice(0,12),
   token:S.obrToken||null}},
  token(){return S.obrToken||null},
  setToken(id){S.obrToken=id||null;save()}};
