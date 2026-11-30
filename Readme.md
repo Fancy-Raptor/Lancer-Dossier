@@ -1,11 +1,20 @@
+<img style="width: 50%; height: auto;" alt="Pilot view" src="https://github.com/user-attachments/assets/2eac9aef-f116-4a73-8a26-84b38a93bf13" /><img style="width: 50%; height: auto;" alt="Mech view" src="https://github.com/user-attachments/assets/9b8edfdb-3709-4894-b108-0318beabc2e1" />
+
+<img style="width: 30%; height: auto;" alt="License view" src="https://github.com/user-attachments/assets/66ff17a8-eddc-4673-9c98-fd13bf8d909b" />
+<img style="width: 30%; height: auto;" alt="Table view" src="https://github.com/user-attachments/assets/ca6839be-be89-4a7d-ad36-ab743f286c63" />
+
+
+<img width="247" height="142" alt="Dice roller" src="https://github.com/user-attachments/assets/e9aa4ce8-fff8-4b20-97ad-778a68b4e18a" />
+
 # Lancer Pilot Dossier
 
 A pilot and mech sheet for [Owlbear Rodeo](https://www.owlbear.rodeo). Every roll a player makes should hopefully pop up for the rest of the table in the main Owlbear window with 3D dice.
 
 - Every Massif book is built in (Core, KTB, Long Rim, Winter Scar, Solstice Rain, Wallflower, Dustgrave, Shadow of the Wolf and Siren's Song) with rules text for every item
 - Rolls for triggers, mech skills, attacks, damage, structure and stress checks, and overcharge
+- Live table view that shows status, bonds, and triggers of each player
 - Option to import a pilot straight from a COMP/CON export (not V2)
-- Can load homebrew COMP/CON content packs (`.lcp`)
+- Ability to load homebrew COMP/CON content packs (`.lcp`)
 
 ## Install (Owlbear Rodeo)
 
