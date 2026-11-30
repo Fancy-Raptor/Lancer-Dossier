@@ -10,7 +10,7 @@
 
 A pilot and mech sheet for [Owlbear Rodeo](https://www.owlbear.rodeo). Every roll a player makes should hopefully pop up for the rest of the table in the main Owlbear window with 3D dice.
 
-- Every Massif book is built in (Core, KTB, Long Rim, Winter Scar, Solstice Rain, Wallflower, Dustgrave, Shadow of the Wolf and Siren's Song) with rules text for every item
+- Every Massif book is built in (Core, KTB, Long Rim, Winter Scar, Solstice Rain, Wallflower, Dustgrave, Shadow of the Wolf and Siren's Song) with rules text for every item. Images are referenced from compcon.
 - Rolls for triggers, mech skills, attacks, damage, structure and stress checks, and overcharge
 - Live table view that shows status, bonds, and triggers of each player
 - Option to import a pilot straight from a COMP/CON export (not V2)
