@@ -3,7 +3,7 @@
   "version": "1.4.1",
   "manifest_version": 1,
   "author": "Fancy-Raptor",
-  "description": "Lancer pilot and mech sheet with every Massif book built in, COMP/CON import, and 3D dice rolls shared with the table.",
+  "description": "Lancer pilot and mech sheet with all current content, COMP/CON homebrew import, and shared 3D dice rolls.",
   "homepage_url": "https://github.com/Fancy-Raptor/Lancer-Dossier",
   "icon": "https://fancy-raptor.github.io/Lancer-Dossier/store-icon.svg",
   "background_url": "https://fancy-raptor.github.io/Lancer-Dossier/background.html",
