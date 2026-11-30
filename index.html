@@ -1111,7 +1111,7 @@ document.addEventListener("fullscreenchange",fsPaint);window.addEventListener("l
 window.LancerSheet={
  summary(){const d=D(),m=S.m,php0=php();return{v:1,uid:S.uid,at:Date.now(),call:S.callsign||S.name||"Unnamed",name:S.name||"",ll:S.ll,
   mech:m.name||"",frame:m.frame||"",mfr:m.mfr||"",size:d.size,hp:[Math.max(0,d.hp-m.dmg),d.hp],os:+m.os||0,burn:+m.burn||0,
-  heat:[+m.heat||0,d.heat],str:[+m.str||0,4],stress:[+m.stress||0,4],rep:[+m.rep||0,d.repair],cp:+m.cp||0,oc:+m.oc||0,
+  heat:[+m.heat||0,d.heat],str:[+m.str||0,4],stress:[+m.stress||0,4],rep:[Math.max(0,d.repair-(+m.rep||0)),d.repair],cp:+m.cp||0,oc:+m.oc||0,
   armor:d.armor,eva:d.eva,edef:d.edef,speed:d.speed,sensors:d.sensors,save:d.save,tech:d.tech,
   status:(m.status||[]).slice(0,20),php:[Math.max(0,php0-(+S.pDmg||0)),php0],
   weapons:m.mounts.flatMap(x=>x.w.map(w=>(w.ds?"✕ ":"")+w.n)).slice(0,16),systems:m.systems.map(s=>(s.ds?"✕ ":"")+s.n).slice(0,24),
