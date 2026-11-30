@@ -37,7 +37,8 @@ All of Massif's free release lcps are already included, built from the data pack
 
 ## Credits & licence
 
-- LANCER is owned by Massif Press. This is an unofficial fan thing, not affiliated with Massif Press, and made under the [Lancer Third Party License](https://massifpress.com/legal). There's no Massif art and the rules come from Massif's published data packages.
+- LANCER is owned by Massif Press. This is an unofficial fan thing, not affiliated with Massif Press, and made under the [Lancer Third Party License](https://massifpress.com/legal). There's no Massif art distributed in the extension.
 - Rules: [massif-press/lancer-data](https://github.com/massif-press/lancer-data) and Massif's lcp releases (`ktb-data`, `long-rim-data`, `ows-data`, `osr-data`, `wallflower-data`, `dustgrave-data`, `sotw-data`, `ssmr-data`), all GPL-3.0. 
-- [Owlbear Rodeo SDK](https://github.com/owlbear-rodeo/sdk), MIT. 7zip used to read `.lcp` files.
-- Claude was involved, especially in formatting all of the lcp data. If that's a hard no I understand and you should really use Witchdice if you're not already!
+- [Owlbear Rodeo SDK](https://github.com/owlbear-rodeo/sdk), MIT.
+- 7zip used to read `.lcp` files.
+- Claude was a great help, especially in formatting all of the lcp data. If that's a hard no I understand and you should really use Witchdice if you're not already!
