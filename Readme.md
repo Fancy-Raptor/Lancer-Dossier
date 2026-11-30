@@ -33,7 +33,7 @@ Each player's sheet is saved in their own browser. Use **Export / import** to ba
 
 ## Content packs
 
-All of Massif's books are already included, built from the data packages Massif publishes under GPL-3.0. For homebrew or third-party content, each player can load their own `.lcp` files: open any **Browse** list and choose **+ Add content pack (.lcp)**. These packs stay in that player's browser.
+All of Massif's free release lcps are already included, built from the data packages published under GPL-3.0. For homebrew or third-party content, each player can load their own `.lcp` files: open any **Browse** list and choose **+ Add content pack (.lcp)**. These packs stay in that player's browser.
 
 ## Credits & licence
 
