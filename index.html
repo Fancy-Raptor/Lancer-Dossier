@@ -361,7 +361,7 @@ details.ent.dead{opacity:.6;border-style:dashed}
    <div class="track"><div class="thead"><h3>Stress</h3><span class="cnt" id="bst-cnt"></span></div><div class="boxes" id="bst"></div>
     <div class="mini"><button class="btn sm" data-bact="take">Take 1 Stress</button><button class="btn sm" data-bact="push" title="Pay 1 Stress for +1 accuracy on your next roll">Push (+1 accuracy)</button><button class="btn sm" data-bact="clear">Clear 1 Stress</button></div>
     <div class="result" id="break-res" hidden></div>
-    <div class="note">Replaces pilot HP in narrative play. You may pay 1 Stress to "Push" for +1 accuracy on a roll. If you take Stress with no empty boxes you Break. Breaking clears all Stress, gives you a Burden, and forces you to leave the scene. </div></div>
+    <div class="note">Replaces pilot HP in narrative play. You man pay 1 Stress to "Push" for +1 accuracy on a roll. If you take Stress with no empty boxes you Break. Breaking clears all Stress, gives you a Burden, and forces you to leave the scene. </div></div>
    <div class="track"><div class="thead"><h3>Bond XP</h3><span class="cnt" id="bxp-cnt"></span></div><div class="boxes" id="bxp"></div><div class="note">Earned through your ideals, max 8.</div></div>
    <h3>Bond powers</h3>
    <div class="list" id="bpw"></div>
@@ -593,7 +593,9 @@ const tagStr=t=>(t||[]).map(([id,v])=>tagName(id,v)).join(", ");
 const rngStr=r=>(r||[]).map(([t,v])=>`${t} ${v}`).join(" · ");
 const dmgStr=d=>(d||[]).map(([v,t])=>`${v} ${String(t).toLowerCase()}`.trim()).join(" + ");
 const mlab=m=>m==="Auxiliary"?"Aux":m;
-const tagRules=t=>(t||[]).filter(([id])=>C.tags[id]).map(([id,v])=>`<p><b>${esc(tagName(id,v))}:</b> ${C.tags[id][1].replaceAll("{VAL}",v??"X")}</p>`).join("");
+/* value to show when a tag has none (Overkill always means a roll of 1) */
+const TAGDEF={tg_overkill:1};
+const tagRules=t=>(t||[]).filter(([id])=>C.tags[id]).map(([id,v])=>`<p><b>${esc(tagName(id,v))}:</b> ${C.tags[id][1].replaceAll("{VAL}",v??(TAGDEF[id]??"X"))}</p>`).join("");
 const limOf=t=>{const x=(t||[]).find(([id])=>id==="tg_limited");return x?+x[1]||0:0};
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"");
 function weaponFrom(w,pf){const p=w.prof?w.prof[pf||0]:w;return{id:w.id,n:w.n,ty:`${mlab(w.mount)} ${w.type}`,r:rngStr(p.rng),dm:dmgStr(p.dmg),tg:tagStr(p.tags),ld:true,ds:false,pf:pf||0,note:""}}
@@ -814,7 +816,7 @@ $("cx-packs").addEventListener("click",e=>{const d=e.target.closest("[data-pkdel
 $("cx-packs").onclick=e=>{const b=e.target.closest("[data-pk]");if(!b)return;const p=b.dataset.pk;if(COREONLY[cx.kind]){const L=onBooks(cx.kind).slice(),i=L.indexOf(p);i<0?L.push(p):L.splice(i,1);S.onK[COREONLY[cx.kind]]=L}else{const i=S.off.indexOf(p);i<0?S.off.push(p):S.off.splice(i,1)}save();renderPacks();renderCx();lists();soft()};
 /* lists that start with only the Core book on (supplement items can be quest-reward spoilers).
    The three pilot equipment lists share one setting; the others each keep their own. */
-const PEQ=["parmor","pweap","pgear"],COREONLY={parmor:"peq",pweap:"peq",pgear:"peq",res:"res",cb:"cb",sys:"sys"};
+const PEQ=["parmor","pweap","pgear"],COREONLY={parmor:"peq",pweap:"peq",pgear:"peq",res:"res",cb:"cb",sys:"sys",weapon:"weapon"};
 function onBooks(k){const g=COREONLY[k];S.onK=S.onK||{};if(!S.onK.peq&&S.onP)S.onK.peq=S.onP;return S.onK[g]||["Core"]}
 function offList(){return COREONLY[cx.kind]?C.packs.filter(p=>!onBooks(cx.kind).includes(p)):(S.off||[])}
 function renderCx(){renderPacks();const K=KINDS[cx.kind],q=norm($("cx-q").value),av=$("cx-av").checked,fit=$("cx-fit").checked;
