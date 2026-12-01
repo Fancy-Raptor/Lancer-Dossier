@@ -1,23 +1,23 @@
 {
   "name": "Lancer Pilot Dossier",
-  "version": "1.4.1",
+  "version": "1.5.1",
   "manifest_version": 1,
   "author": "Fancy-Raptor",
-  "description": "Lancer pilot and mech sheet with all current content, COMP/CON homebrew import, and shared 3D dice rolls.",
+  "description": "Lancer pilot and mech sheet with up to date content, .lcp homebrew imports, and 3D dice rolls shared with the table.",
   "homepage_url": "https://github.com/Fancy-Raptor/Lancer-Dossier",
   "icon": "https://fancy-raptor.github.io/Lancer-Dossier/store-icon.svg",
-  "background_url": "https://fancy-raptor.github.io/Lancer-Dossier/background.html",
+  "background_url": "https://fancy-raptor.github.io/Lancer-Dossier/background.html?v=1.5.1",
   "action": {
     "title": "Lancer Pilot Dossier",
     "icon": "https://fancy-raptor.github.io/Lancer-Dossier/icon.svg",
-    "popover": "https://fancy-raptor.github.io/Lancer-Dossier/index.html",
+    "popover": "https://fancy-raptor.github.io/Lancer-Dossier/index.html?v=1.5.1",
     "width": 440,
     "height": 1000
   },
   "permissions": [
     {
       "name": "clipboard-write",
-      "reason": "Copy your character data to back it up or move it to another device."
+      "reason": "Copy your character data and back it up or move it to another device."
     }
   ]
 }

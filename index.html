@@ -446,13 +446,6 @@ details.ent.dead{opacity:.6;border-style:dashed}
    <details class="rd"><summary>What each status does</summary><div class="rules" id="stat-ref"></div></details>
   </section>
 
-  <section class="mech" id="frame">
-   <h2>Frame traits &amp; core system</h2>
-   <div class="rules" id="frame-rules"></div>
-   <label class="f" id="tr-wrap"><span class="lbl" id="tr-lbl">Traits</span><textarea data-k="m.traits"></textarea></label>
-   <label class="f" id="co-wrap"><span class="lbl" id="co-lbl">Core system &amp; core power</span><textarea data-k="m.core"></textarea></label>
-  </section>
-
   <section class="mech" id="mounts">
    <h2>Mounts &amp; weapons <small>Attack adds grit</small></h2>
    <div class="list" id="mnt"></div>
@@ -464,6 +457,13 @@ details.ent.dead{opacity:.6;border-style:dashed}
    <div class="list" id="sys"></div>
    <div class="adder"><button class="btn sm find" data-open="sys">Browse systems &amp; mods</button><input class="in" id="nw-sys" placeholder="Or write your own"><button class="btn sm" data-add="sys">Add</button></div>
    <div class="note">Limited systems get extra uses equal to half your Engineering (+LTD).</div>
+  </section>
+
+  <section class="mech" id="frame">
+   <h2>Frame traits &amp; core system</h2>
+   <div class="rules" id="frame-rules"></div>
+   <label class="f" id="tr-wrap"><span class="lbl" id="tr-lbl">Traits</span><textarea data-k="m.traits"></textarea></label>
+   <label class="f" id="co-wrap"><span class="lbl" id="co-lbl">Core system &amp; core power</span><textarea data-k="m.core"></textarea></label>
   </section>
 
   <section class="mech" id="talents">
@@ -1065,7 +1065,7 @@ document.addEventListener("click",e=>{if(!$("tip").hidden&&!e.target.closest("#t
 document.addEventListener("keydown",e=>{if(e.key==="Escape")$("tip").hidden=true});
 /* fixed two-column arrangement when one half is showing on a wide screen */
 const ORIG={pilot:null,mech:null};
-const SPLIT={mech:[["mech","stats","frame","mounts"],["status","systems","talents"]],pilot:[["pilot","foot","gear"],["triggers","bond","reserves","licenses"]]};
+const SPLIT={mech:[["mech","stats","mounts"],["status","systems","frame","talents"]],pilot:[["pilot","foot","gear"],["triggers","bond","reserves","licenses"]]};
 const wide=matchMedia("(min-width:961px)");
 function arrange(){const h=S.hideCol||[];["pilot","mech"].forEach(c=>{const col=$("col-"+c);
  if(!ORIG[c])ORIG[c]=[...col.querySelectorAll("section")].map(x=>x.id);
