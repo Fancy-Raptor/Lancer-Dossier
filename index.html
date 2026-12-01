@@ -276,6 +276,14 @@ details.ent.dead{opacity:.6;border-style:dashed}
 .cx-art figcaption{font:500 12px var(--fc);color:var(--muted)}
 
 .pk-note{flex-basis:100%;order:99;font:500 12px var(--fc);color:var(--muted)}
+
+/* licence unlock rewards: clickable, open a rules bubble */
+#licenses{position:relative}
+.ul-it{all:unset;cursor:pointer;border-bottom:1px dotted currentColor;font:inherit;color:inherit}
+.ul-it:hover,.ul-it:focus-visible{color:var(--rust);border-bottom-style:solid}
+#ltip .ltip-in{max-height:min(55vh,420px);overflow:auto}
+#ltip .rules p{margin:4px 0}
+.cx-in{position:relative}.cx-in>#ltip{z-index:30}
 </style></head><body>
 <div class="wrap">
  <header class="band"><img id="mural" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDQyMCIgcHJlc2VydmVBc3BlY3RSYXRpbz0ieE1pZFlNaWQgc2xpY2UiPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzBjMTExNCIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiMxNDM2NDAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMyMjcwN2YiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iNDIwIiBmaWxsPSJ1cmwoI3MpIi8+PGcgc3Ryb2tlPSIjOWZkNGRlIiBzdHJva2Utb3BhY2l0eT0iLjEyIj48cGF0aCBkPSJNMCAwVjQyMCIvPjxwYXRoIGQ9Ik0zMCAwVjQyMCIvPjxwYXRoIGQ9Ik02MCAwVjQyMCIvPjxwYXRoIGQ9Ik05MCAwVjQyMCIvPjxwYXRoIGQ9Ik0xMjAgMFY0MjAiLz48cGF0aCBkPSJNMTUwIDBWNDIwIi8+PHBhdGggZD0iTTE4MCAwVjQyMCIvPjxwYXRoIGQ9Ik0yMTAgMFY0MjAiLz48cGF0aCBkPSJNMjQwIDBWNDIwIi8+PHBhdGggZD0iTTI3MCAwVjQyMCIvPjxwYXRoIGQ9Ik0zMDAgMFY0MjAiLz48cGF0aCBkPSJNMzMwIDBWNDIwIi8+PHBhdGggZD0iTTM2MCAwVjQyMCIvPjxwYXRoIGQ9Ik0zOTAgMFY0MjAiLz48cGF0aCBkPSJNNDIwIDBWNDIwIi8+PHBhdGggZD0iTTQ1MCAwVjQyMCIvPjxwYXRoIGQ9Ik00ODAgMFY0MjAiLz48cGF0aCBkPSJNNTEwIDBWNDIwIi8+PHBhdGggZD0iTTU0MCAwVjQyMCIvPjxwYXRoIGQ9Ik01NzAgMFY0MjAiLz48cGF0aCBkPSJNNjAwIDBWNDIwIi8+PHBhdGggZD0iTTYzMCAwVjQyMCIvPjxwYXRoIGQ9Ik02NjAgMFY0MjAiLz48cGF0aCBkPSJNNjkwIDBWNDIwIi8+PHBhdGggZD0iTTcyMCAwVjQyMCIvPjxwYXRoIGQ9Ik03NTAgMFY0MjAiLz48cGF0aCBkPSJNNzgwIDBWNDIwIi8+PHBhdGggZD0iTTgxMCAwVjQyMCIvPjxwYXRoIGQ9Ik04NDAgMFY0MjAiLz48cGF0aCBkPSJNODcwIDBWNDIwIi8+PHBhdGggZD0iTTkwMCAwVjQyMCIvPjxwYXRoIGQ9Ik05MzAgMFY0MjAiLz48cGF0aCBkPSJNOTYwIDBWNDIwIi8+PHBhdGggZD0iTTk5MCAwVjQyMCIvPjxwYXRoIGQ9Ik0xMDIwIDBWNDIwIi8+PHBhdGggZD0iTTEwNTAgMFY0MjAiLz48cGF0aCBkPSJNMTA4MCAwVjQyMCIvPjxwYXRoIGQ9Ik0xMTEwIDBWNDIwIi8+PHBhdGggZD0iTTExNDAgMFY0MjAiLz48cGF0aCBkPSJNMTE3MCAwVjQyMCIvPjxwYXRoIGQ9Ik0xMjAwIDBWNDIwIi8+PHBhdGggZD0iTTAgMEgxMjAwIi8+PHBhdGggZD0iTTAgMzBIMTIwMCIvPjxwYXRoIGQ9Ik0wIDYwSDEyMDAiLz48cGF0aCBkPSJNMCA5MEgxMjAwIi8+PHBhdGggZD0iTTAgMTIwSDEyMDAiLz48cGF0aCBkPSJNMCAxNTBIMTIwMCIvPjxwYXRoIGQ9Ik0wIDE4MEgxMjAwIi8+PHBhdGggZD0iTTAgMjEwSDEyMDAiLz48cGF0aCBkPSJNMCAyNDBIMTIwMCIvPjxwYXRoIGQ9Ik0wIDI3MEgxMjAwIi8+PHBhdGggZD0iTTAgMzAwSDEyMDAiLz48cGF0aCBkPSJNMCAzMzBIMTIwMCIvPjxwYXRoIGQ9Ik0wIDM2MEgxMjAwIi8+PHBhdGggZD0iTTAgMzkwSDEyMDAiLz48cGF0aCBkPSJNMCA0MjBIMTIwMCIvPjwvZz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOWZkNGRlIiBzdHJva2Utb3BhY2l0eT0iLjM1IiBzdHJva2Utd2lkdGg9IjIiPjxjaXJjbGUgY3g9IjkzMCIgY3k9IjIxMCIgcj0iMTUwIi8+PGNpcmNsZSBjeD0iOTMwIiBjeT0iMjEwIiByPSI5NSIvPjxwYXRoIGQ9Ik03ODAgMjEwaDMwME05MzAgNjB2MzAwIi8+PC9nPgo8cGF0aCBkPSJNMCAzNjAgMjIwIDQyMEgwWiBNMTIwMCAwIDk4MCAwIDEyMDAgMTIwWiIgZmlsbD0iI2E4MzkyYSIgb3BhY2l0eT0iLjciLz48L3N2Zz4=" alt="Lancer mural art"><div class="mural-ctl"><button type="button" class="mural-btn" id="fs-btn" hidden></button><button type="button" class="mural-btn" id="rs-b" title="Restore default header image" aria-label="Restore default header image" hidden>&times;</button><label class="mural-btn" title="Change header image" aria-label="Change header image">+<input type="file" id="up-b" accept="image/*" hidden></label></div>
@@ -381,6 +389,7 @@ details.ent.dead{opacity:.6;border-style:dashed}
   <section id="licenses">
    <h2>licenses &amp; core bonuses</h2>
    <div class="list" id="lic"></div>
+   <div class="tip" id="ltip" hidden role="tooltip"><div class="ltip-in"></div></div>
    <div class="adder"><button class="btn sm find" data-open="lic">Browse licenses</button><input class="in" id="nw-lic" placeholder="Or write a custom license"><button class="btn sm" data-add="lic">Add</button></div>
    <div class="cnt" id="lic-cnt"></div>
    <div class="note">Each rank in a license unlocks additional gear or frames. Gear from other licenses can really help your build.</div>
@@ -569,7 +578,7 @@ function frameArt(id){const f=id&&FR[id];if(!f)return null;let a=FART[id];
 function thumbCss(a){const k=1/a.hs,px=k===1?50:(.5-a.cx*k)/(1-k)*100,hy=a.ar*k,py=hy===1?50:(.5-a.cy*hy)/(1-hy)*100;
  return `background-image:url('${a.u}');background-size:${(k*100).toFixed(1)}% auto;background-position:${px.toFixed(1)}% ${py.toFixed(1)}%`}
 function fsz(v){return v===0.5?"½":v}
-function artHtml(f){const a=f&&frameArt(f.id);return a?`<figure class="cx-art"><img src="${a.u}" alt="${esc(f.n)} frame art" loading="lazy" onerror="this.parentNode.remove()">${a.by?`<figcaption>Pixel art by ${esc(a.by)}</figcaption>`:""}</figure>`:""}
+function artHtml(f){const a=f&&frameArt(f.id);return a?`<figure class="cx-art"><img src="${a.u}" alt="${esc(f.n)} frame art" loading="lazy" onload="window.placeLTip&&placeLTip()" onerror="this.parentNode.remove();window.placeLTip&&placeLTip()">${a.by?`<figcaption>Pixel art by ${esc(a.by)}</figcaption>`:""}</figure>`:""}
 function thumbHtml(f){const a=f&&frameArt(f.id);return a?`<span class="cx-th" aria-hidden="true" style="${thumbCss(a)}"></span>`:`<span class="cx-th none" aria-hidden="true"></span>`}
 const KEY="lancer-pilot-dossier-v1";
 const $=id=>document.getElementById(id);
@@ -588,13 +597,13 @@ const prk=p=>p.vet?2:p.mas?1:0;
 let POW,PW;function reindexB(){POW=C.bonds.flatMap(b=>[...b.pw].sort((x,y)=>prk(x)-prk(y)).map(p=>Object.assign({id:b.id+"::"+p.n,bond:b,pk:b.pk},p)));PW=by(POW)}reindexB();
 let STATUSES=C.statuses.filter(s=>s.n!=="Danger Zone").map(s=>s.n);
 /* compendium helpers */
-const tagName=(id,v)=>(C.tags[id]?.[0]||id.replace(/^tg_/,"").replace(/_/g," ")).replace("{VAL}",v??"");
+const tagName=(id,v)=>(C.tags[id]?.[0]||id.replace(/^tg_/,"").replace(/_/g," ")).replace("{VAL}",v??"").replace(/\s+/g," ").trim();
 const tagStr=t=>(t||[]).map(([id,v])=>tagName(id,v)).join(", ");
 const rngStr=r=>(r||[]).map(([t,v])=>`${t} ${v}`).join(" · ");
 const dmgStr=d=>(d||[]).map(([v,t])=>`${v} ${String(t).toLowerCase()}`.trim()).join(" + ");
 const mlab=m=>m==="Auxiliary"?"Aux":m;
 /* value to show when a tag has none (Overkill always means a roll of 1) */
-const TAGDEF={tg_overkill:1};
+const TAGDEF={tg_overkill:1,tg_accurate:1,tg_inaccurate:1};
 const tagRules=t=>(t||[]).filter(([id])=>C.tags[id]).map(([id,v])=>`<p><b>${esc(tagName(id,v))}:</b> ${C.tags[id][1].replaceAll("{VAL}",v??(TAGDEF[id]??"X"))}</p>`).join("");
 const limOf=t=>{const x=(t||[]).find(([id])=>id==="tg_limited");return x?+x[1]||0:0};
 const norm=s=>String(s||"").toLowerCase().replace(/[^a-z]/g,"");
@@ -701,8 +710,8 @@ function lists(){
   return `<details class="tgl ent" data-tg="t:${i}" ${tgOpen("t:"+i)}><summary><span class="sm"><b>${esc(t.n)}${pkb(g)}</b><span class="desc">${esc(cur)}${g?" · "+esc(g.t):""}</span></span><span class="sa">${pips(`tal.${i}.r`,t.r,"Rank")}</span></summary>
   <div class="bd">${ranks}${rd("Locked ranks",locked)}<textarea data-k="tal.${i}.d" placeholder="${g?"Notes":"Rank effects"}" style="min-height:40px">${esc(t.d)}</textarea><div class="mini" style="justify-content:flex-end"><button class="x" data-del="tal" data-i="${i}" aria-label="Remove ${esc(t.n)}">×</button></div></div></details>`}).join(""):`<div class="note">No talents yet.</div>`;
  $("lic").innerHTML=S.lic.length?S.lic.map((t,i)=>{const f=t.id&&FR[t.id];let un="";
-  if(f){const items=[...C.weapons.filter(w=>!w.hide&&on(w)&&w.lic===f.n),...C.systems.filter(s=>!s.hide&&on(s)&&s.lic===f.n),{n:`${f.n} frame`,ll:2},...C.frames.filter(v=>v.var===f.n&&on(v)).map(v=>({n:`${v.n} frame (${v.pk})`,ll:2}))];
-   un=[1,2,3].map(r=>`<p class="${r<=t.r?"unl":"lockd"}"><b>Rank ${RN[r-1]}:</b> ${items.filter(x=>x.ll===r).map(x=>esc(x.n)).join(", ")||"—"}</p>`).join("")}
+  if(f){const items=[...C.weapons.filter(w=>!w.hide&&on(w)&&w.lic===f.n).map(w=>({n:w.n,ll:w.ll,lt:"weapon:"+w.id})),...C.systems.filter(s=>!s.hide&&on(s)&&s.lic===f.n).map(s=>({n:s.n,ll:s.ll,lt:"sys:"+s.id})),{n:`${f.n} frame`,ll:2,lt:"frame:"+f.id},...C.frames.filter(v=>v.var===f.n&&on(v)).map(v=>({n:`${v.n} frame (${v.pk})`,ll:2,lt:"frame:"+v.id}))];
+   un=[1,2,3].map(r=>`<p class="${r<=t.r?"unl":"lockd"}"><b>Rank ${RN[r-1]}:</b> ${items.filter(x=>x.ll===r).map(x=>`<button type="button" class="ul-it" data-lt="${esc(x.lt)}" aria-haspopup="true">${esc(x.n)}</button>`).join(", ")||"—"}</p>`).join("")}
   return `<div class="card"><div class="cardtop"><b>${f?`${esc(f.n)} <span class="src">${esc(f.src)}</span>`:`<input class="in" data-k="lic.${i}.n" value="${esc(t.n)}" aria-label="license">`}</b><span class="mini">${pips(`lic.${i}.r`,t.r,"Rank")}<button class="x" data-del="lic" data-i="${i}" aria-label="Remove">×</button></span></div>${un?rd("What it unlocks",un):""}</div>`}).join(""):`<div class="note"></div>`;
  $("res").innerHTML=S.res.length?S.res.map((t,i)=>{const g=t.id&&RS[t.id];return `<div class="it" style="grid-template-columns:auto minmax(0,1fr) auto"><input type="checkbox" data-k="res.${i}.u" ${t.u?"checked":""} aria-label="Spent" style="width:18px;height:18px;accent-color:var(--rust)"><div><input class="in" data-k="res.${i}.n" value="${esc(t.n)}" aria-label="Reserve">${g?`<div class="desc">${g.d}</div>`:""}<input class="in note" data-k="res.${i}.d" value="${esc(t.d)}" placeholder="Details"></div><button class="x" data-del="res" data-i="${i}" aria-label="Remove">×</button></div>`}).join(""):`<div class="note">No reserves.</div>`;
  $("hase").innerHTML=HASE.map(([k,n,d])=>`<div class="it" style="grid-template-columns:minmax(0,1fr) auto"><span class="nm" data-roll="hase" data-i="${k}" role="button" tabindex="0">${n} <span class="tagline">${sgn(S.m.hase[k])}</span><br><span class="desc">${d}</span></span><div class="stepper"><button data-st="m.hase.${k}" data-d="-1" aria-label="Lower ${n}">−</button><output>${S.m.hase[k]}</output><button data-st="m.hase.${k}" data-d="1" aria-label="Raise ${n}">+</button></div></div>`).join("");
@@ -782,7 +791,7 @@ let cx={kind:null,ctx:null,open:null};
 const KINDS={
  trig:{t:"Skill triggers",items:()=>C.skills,line:x=>x.d,body:x=>`<p>${esc(x.x)}</p>`,has:x=>S.trig.some(t=>t.id===x.id),add:x=>S.trig.push({id:x.id,n:x.n,v:1})},
  tal:{t:"Talents",items:()=>C.talents,line:x=>x.t,body:x=>x.ranks.map((r,j)=>`<p><b>Rank ${RN[j]}: ${esc(r.n)}</b></p><div>${r.d}</div>`).join(""),has:x=>S.tal.some(t=>t.id===x.id),add:x=>S.tal.push({id:x.id,n:x.n,r:1,d:""})},
- lic:{t:"licenses",th:x=>x,items:()=>C.frames.filter(f=>f.src!=="GMS"&&!f.var),grp:x=>C.mfr[x.src]||x.src,line:x=>`${x.src} ${x.role} · Size ${fsz(x.st.size)} · Armor ${x.st.armor}`,body:x=>{const it=[...C.weapons.filter(w=>!w.hide&&on(w)&&w.lic===x.n),...C.systems.filter(s=>!s.hide&&on(s)&&s.lic===x.n)];return [1,2,3].map(r=>`<p><b>Rank ${RN[r-1]}:</b> ${[...(r===2?[x.n+" frame",...C.frames.filter(v=>v.var===x.n&&on(v)).map(v=>v.n+" frame")]:[]),...it.filter(i=>i.ll===r).map(i=>i.n)].map(esc).join(", ")}</p>`).join("")+frameBody(x)},has:x=>S.lic.some(l=>l.id===x.id),add:x=>S.lic.push({id:x.id,n:x.n,r:1})},
+ lic:{t:"licenses",th:x=>x,items:()=>C.frames.filter(f=>f.src!=="GMS"&&!f.var),grp:x=>C.mfr[x.src]||x.src,line:x=>`${x.src} ${x.role} · Size ${fsz(x.st.size)} · Armor ${x.st.armor}`,body:x=>{const it=[...C.weapons.filter(w=>!w.hide&&on(w)&&w.lic===x.n),...C.systems.filter(s=>!s.hide&&on(s)&&s.lic===x.n)];const ub=(n,lt)=>`<button type="button" class="ul-it" data-lt="${esc(lt)}" aria-haspopup="true">${esc(n)}</button>`;return [1,2,3].map(r=>`<p><b>Rank ${RN[r-1]}:</b> ${[...(r===2?[ub(x.n+" frame","frame:"+x.id),...C.frames.filter(v=>v.var===x.n&&on(v)).map(v=>ub(v.n+" frame","frame:"+v.id))]:[]),...it.filter(i=>i.ll===r).map(i=>ub(i.n,(WP[i.id]===i?"weapon:":"sys:")+i.id))].join(", ")}</p>`).join("")+frameBody(x)},has:x=>S.lic.some(l=>l.id===x.id),add:x=>S.lic.push({id:x.id,n:x.n,r:1})},
  cb:{t:"Core bonuses",okl:"Only bonuses my license ranks allow",items:()=>C.cbs,grp:x=>C.mfr[x.src]||x.src,line:x=>x.src,body:x=>x.fx,ok:x=>x.src==="GMS"||mfrRanks(x.src)>=3*(S.cb.filter(c=>c.id&&CB[c.id]?.src===x.src).length+1),has:x=>S.cb.some(c=>c.id===x.id),add:x=>S.cb.push({id:x.id,n:x.n,d:""})},
  frame:{t:"Frames",th:x=>x,items:()=>C.frames,grp:x=>C.mfr[x.src]||x.src,line:x=>`${x.var&&!(x.src==="GMS"&&x.var==="Everest")?`Variant of ${x.var} · `:""}${x.src} ${x.role} · Size ${fsz(x.st.size)} · HP ${x.st.hp} · Armor ${x.st.armor} · Evasion ${x.st.eva} · SP ${x.st.sp}`,body:frameBody,ok:x=>!x.ll||(x.src==="GMS"&&!x.var)||avail(frameLic(x),x.ll||2),btn:"Use this frame (replaces mounts and weapons)",add:x=>{applyFrame(S,x)}},
  weapon:{t:"Mech weapons",items:()=>C.weapons.filter(w=>!w.hide),grp:x=>x.lic==="GMS"?"GMS":`${C.mfr[x.src]||x.src}`,fit:x=>{const m=S.m.mounts[cx.ctx];return !m||canAdd(m,x.mount)},line:x=>`${mlab(x.mount)} ${x.type}${x.lic&&x.lic!=="GMS"?` · ${x.lic} ${RN[x.ll-1]}`:""} · ${rngStr(x.rng)} · ${dmgStr(x.dmg)}`,body:x=>(x.tags.length?`<p><b>Tags:</b> ${esc(tagStr(x.tags))}</p>`:"")+(x.prof?x.prof.map(p=>`<p><b>${esc(p.n)} profile:</b> ${esc(rngStr(p.rng))} · ${esc(dmgStr(p.dmg))}${p.tags.length?" · "+esc(tagStr(p.tags)):""}</p>${p.fx}`).join(""):x.fx)+tagRules(x.tags),ok:x=>avail(x.lic,x.ll),add:x=>{const m=S.m.mounts[cx.ctx];if(m&&!canAdd(m,x.mount)){toast("!",mountFull(m)?"This mount is full":`A ${mlab(x.mount)} weapon doesn't fit a ${m.t} mount here`);return false}m.w.push(weaponFrom(x));if(mountFull(m))setTimeout(closeCx,0)}},
@@ -798,7 +807,7 @@ function frameBody(x){const s=x.st;return `<div class="statgrid">${[["HP",s.hp],
  <p><b>Mounts:</b> ${x.mounts.map(esc).join(", ")}</p>${x.traits.map(t=>`<p><b>${esc(t.n)}</b><br>${t.d}</p>`).join("")}<p><b>Core system: ${esc(x.core.n)}</b></p>${x.core.h}`}
 function openCx(kind,ctx){cx={kind,ctx,open:null};const K=KINDS[kind];$("cx-title").textContent=K.t;$("cx-q").value="";$("cx-av-l").hidden=!K.ok;$("cx-av-l").lastChild.textContent=" "+(K.okl||"Only what my licenses unlock");$("cx-fit-l").hidden=!K.fit;
  $("cx").hidden=false;document.body.style.overflow="hidden";renderCx();setTimeout(()=>$("cx-q").focus({preventScroll:true}),30)}
-function closeCx(){$("cx").hidden=true;document.body.style.overflow=""}
+function closeCx(){$("cx").hidden=true;document.body.style.overflow="";const t=$("ltip");if(t&&t.closest(".cx-in")){t.hidden=true;ltFor=null}}
 function renderPacks(){const OFFP=offList();const mine=new Set(userPacks.flatMap(P=>P.packs));$("cx-packs").innerHTML=`<span class="lbl" style="align-self:center">Books</span>`+(COREONLY[cx.kind]?`<span class="pk-note">${PEQ.includes(cx.kind)?"Supplement gear":"Supplement content"} can spoil quest rewards, so only Core starts on here.</span>`:"")+C.packs.map(p=>`<span class="pkw"><button class="chip ${OFFP.includes(p)?"":"on"}" data-pk="${esc(p)}" aria-pressed="${!OFFP.includes(p)}">${esc(p)}</button>${mine.has(p)?`<button class="x" data-pkdel="${esc(p)}" aria-label="Remove ${esc(p)} from this browser" title="Remove from this browser">×</button>`:""}</span>`).join("")+`<label class="chip" for="lcp-file" style="cursor:pointer" title="Load a COMP/CON content pack you own">+ Add content pack (.lcp)</label>`}
 async function addLcp(file){const msg=t=>{$("lcp-msg").textContent=t};
  try{if(!window.fflate)throw new Error("zip reader missing");const buf=new Uint8Array(await file.arrayBuffer());const z=fflate.unzipSync(buf);const dec=new TextDecoder();const files={};let man={};
@@ -1135,6 +1144,22 @@ window.LancerSheet={
   token:S.obrToken||null}},
  token(){return S.obrToken||null},
  setToken(id){S.obrToken=id||null;save()}};
+/* licence unlocks: click a reward for a speech bubble with its rules, like the status chips */
+let ltFor=null;
+function showLTip(btn){const tip=$("ltip"),[k,id]=btn.dataset.lt.split(/:(.*)/),K=KINDS[k],x=k==="weapon"?WP[id]:k==="sys"?SY[id]:FR[id];
+ if(!x||!K||ltFor===btn){tip.hidden=true;ltFor=null;return}
+ tip.firstChild.innerHTML=`<b>${esc(x.n)}</b> <span class="note">${esc(K.line(x)||"")}</span><div class="rules">${K.body(x)}</div>`;tip.hidden=false;ltFor=btn;
+ placeLTip()}
+function placeLTip(){const tip=$("ltip"),btn=ltFor;if(!btn||tip.hidden)return;if(!btn.isConnected){tip.hidden=true;ltFor=null;return}
+ const sec=btn.closest(".cx-in")||$("licenses");if(tip.parentNode!==sec)sec.appendChild(tip);
+ const sr=sec.getBoundingClientRect(),cr=btn.getBoundingClientRect(),w=Math.min(380,sr.width-24);tip.style.width=w+"px";
+ let left=cr.left-sr.left+cr.width/2-w/2;left=Math.max(12,Math.min(left,sr.width-w-12));
+ tip.style.left=left+"px";tip.style.top=(cr.bottom-sr.top+10)+"px";tip.style.setProperty("--ax",(cr.left-sr.left+cr.width/2-left)+"px")}
+window.placeLTip=placeLTip;window.addEventListener("resize",placeLTip);
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lt]");if(b){e.preventDefault();e.stopPropagation();showLTip(b);return}
+ if(!$("ltip").hidden&&!e.target.closest("#ltip")){$("ltip").hidden=true;ltFor=null}},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("ltip").hidden=true;ltFor=null}});
+$("cx-list").addEventListener("scroll",()=>{if(!$("ltip").hidden&&$("ltip").closest(".cx-in")){$("ltip").hidden=true;ltFor=null}},{passive:true});
 accTxt();renderAll();initSections();applyCols();
 }
 
